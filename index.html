@@ -56,7 +56,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .bar nav a:not(.btn){color:var(--soft)}.bar nav a:not(.btn):hover,.bar nav a.on{color:var(--ink)}.bar nav a.on{box-shadow:0 2px 0 var(--ink)}
 .bar .btn{line-height:42px;padding-inline:20px}
 .burger{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:10px;background:none;padding:9px}
-dialog{border:0;padding:20px 22px;margin:0 0 0 auto;width:min(340px,88vw);height:100%;max-height:none;background:var(--raise);color:var(--ink)}
+dialog{border:0;padding:20px 22px;margin:0 0 0 auto;width:min(340px,88vw);height:100%;max-height:none;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgb(9 9 9/.76)}
 dialog[open]{animation:slide .28s cubic-bezier(.2,.7,.3,1)}
 dialog.closing{animation:slideout .22s ease-in forwards}
@@ -68,11 +68,16 @@ dialog.closing{animation:slideout .22s ease-in forwards}
 dialog .burger{display:block;margin-left:auto}
 dialog:focus{outline:none}
 dialog ul{margin:14px 0 26px}
+dialog .social{margin-top:0}
 dialog li a{display:block;font:700 24px/56px var(--d);text-decoration:none;border-bottom:1px solid var(--line)}
 @media (max-width:980px){.bar nav{display:none}.burger{display:block}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+<symbol id="linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+<symbol id="instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol>
+<symbol id="facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
 <symbol id="cap" viewBox="0 0 24 24"><path d="M21.420 10.922a1 1 0 0 0-.019-1.838L12.830 5.180a2 2 0 0 0-1.660 0L2.600 9.080a1 1 0 0 0 0 1.832l8.570 3.908a2 2 0 0 0 1.660 0zM22 10v6M6 12.500V16a6 3 0 0 0 12 0v-3.500"/></symbol>
 <symbol id="award" viewBox="0 0 24 24"><path d="m15.477 12.890 1.515 8.526a.5.5 0 0 1-.810.470l-3.580-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.810-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></symbol>
 <symbol id="list" viewBox="0 0 24 24"><path d="M3 6.5l1.8 1.8L8 5M3 16.5l1.8 1.8L8 15M12 7h9M12 17h9"/></symbol>
@@ -96,7 +101,7 @@ dialog li a{display:block;font:700 24px/56px var(--d);text-decoration:none;borde
 <dialog id="menu-panel" aria-label="Menu" tabindex="-1">
 <button class="burger" type="button" id="close" aria-label="Close menu"><svg class="ic" aria-hidden="true"><use href="#x"/></svg></button>
 <ul><li><a href="#services">Services</a></li><li><a href="#career">Career</a></li><li><a href="#projects">Projects</a></li><li><a href="#questions">Questions</a></li><li><a href="#contact">Contact</a></li></ul>
-<div class="text"><a href="https://www.linkedin.com/in/dmakara/">LinkedIn</a><a href="https://github.com/davemakara">GitHub</a></div>
+<div class="social"><a href="https://www.linkedin.com/in/dmakara/" aria-label="LinkedIn" title="LinkedIn"><svg class="ic" aria-hidden="true"><use href="#linkedin"/></svg></a><a href="https://github.com/davemakara" aria-label="GitHub" title="GitHub"><svg class="ic" aria-hidden="true"><use href="#github"/></svg></a><a href="https://www.instagram.com/davemakara_/" aria-label="Instagram" title="Instagram"><svg class="ic" aria-hidden="true"><use href="#instagram"/></svg></a><a href="https://www.facebook.com/davitmakarovi" aria-label="Facebook" title="Facebook"><svg class="ic" aria-hidden="true"><use href="#facebook"/></svg></a></div>
 </dialog>
 
 <main>
@@ -152,7 +157,7 @@ h1{font-size:clamp(40px,5.2vw,48px);font-weight:900;line-height:1.02;letter-spac
 <p class="lead">I test web, iOS and Android apps, along with the APIs and databases behind them. I started out in React, so I know how the things I test are built.</p>
 <!-- Button and social icons: Lucide 0.460.0, ISC license -->
 <div class="row cta"><a class="btn" href="#contact"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Write to me</a><a class="btn line" href="assets/Davit-Makarovi-Resume.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>My Resume</a></div>
-<div class="social"><a href="https://www.linkedin.com/in/dmakara/" aria-label="LinkedIn" title="LinkedIn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a><a href="https://github.com/davemakara" aria-label="GitHub" title="GitHub"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a><a href="https://www.instagram.com/davemakara_/" aria-label="Instagram" title="Instagram"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg></a><a href="https://www.facebook.com/davitmakarovi" aria-label="Facebook" title="Facebook"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></div>
+<div class="social"><a href="https://www.linkedin.com/in/dmakara/" aria-label="LinkedIn" title="LinkedIn"><svg class="ic" aria-hidden="true"><use href="#linkedin"/></svg></a><a href="https://github.com/davemakara" aria-label="GitHub" title="GitHub"><svg class="ic" aria-hidden="true"><use href="#github"/></svg></a><a href="https://www.instagram.com/davemakara_/" aria-label="Instagram" title="Instagram"><svg class="ic" aria-hidden="true"><use href="#instagram"/></svg></a><a href="https://www.facebook.com/davitmakarovi" aria-label="Facebook" title="Facebook"><svg class="ic" aria-hidden="true"><use href="#facebook"/></svg></a></div>
 </div>
 <div class="me">
 <img src="assets/davit-photo.jpg" width="1200" height="1500" alt="Black and white photo of Davit in a white shirt and dark tie, sitting on a sofa behind a chessboard and looking to the side">
